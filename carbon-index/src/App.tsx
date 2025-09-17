@@ -98,11 +98,66 @@ try{
     decidedFrom:"mode-of-day",
     createdAt:Date.now(),
   }
+ 
+  //UI
 
-} catch{}
+  await db.lookups.add(row);
+  await refereshHistory();
 
+} catch(err:any) {}
+ finally{
+  setLoading(false);
+ }
   }
+
+  const todayMax = useMemo(()=>isoDate(new Date()),[])
   
+return (
+<>
+
+
+
+ <div>
+  <h2>History</h2>
+  {history.length > 0  && (
+    
+    <table>
+      <thead>
+        <tr>
+  
+                    <th>
+            date
+          </th>
+                    <th>
+            Api Index Text
+          </th>
+                    <th>
+            Mapped Score
+          </th>
+                    <th>
+            Decided From
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {history.map((r)=>(
+          <tr key={r.id}>
+              <td>{r.dateISO}</td>
+              <td>{r.apiIndexText}</td>
+              <td>{r.mappedScore}</td>
+              <td>{r.decidedFrom}</td>
+
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+  )};
+ </div>
+
+</>
+);
+
 }
 
 export default App
